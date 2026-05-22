@@ -1,0 +1,37 @@
+# SDL2 Cppcheck Suppressions
+# ──────────────────────────────────────────────────────────────────────────────
+# Mỗi suppress đều có lý do rõ ràng.
+# KHÔNG thêm suppress mới nếu chưa xác nhận warning đó là false positive.
+#
+# Cách dùng:
+#   cppcheck --suppressions-list=suppressions.txt ...
+# ──────────────────────────────────────────────────────────────────────────────
+
+# [CONFIGURATION NOISE]
+# SDL2 header nằm ngoài scope phân tích — không phải lỗi code
+missingIncludeSystem
+
+# Suppress entry không match warning nào — artifact của cấu hình
+unmatchedSuppression
+
+# [SDL2 INTERNAL PATTERN]
+# SDL2 định nghĩa nhiều struct member chỉ dùng trong macro nội bộ,
+# không visible với cppcheck khi thiếu SDL2 .cfg file
+unusedStructMember
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# CÁC SUPPRESS DƯỚI ĐÂY: CHỈ BẬT KHI CÓ LÝ DO CỤ THỂ
+# Uncomment từng dòng nếu bạn đã review và xác nhận là FP trong project của mình
+# ──────────────────────────────────────────────────────────────────────────────
+
+# unusedFunction
+# Lý do có thể bật: hàm SDL helper được giữ lại cho tương lai hoặc gọi qua macro
+# Lý do KHÔNG nên bật mặc định: che khuất dead code thực sự trong game logic
+
+# functionConst
+# Lý do có thể bật: getter được thiết kế non-const có chủ ý (trả về ref để modify)
+# Lý do KHÔNG nên bật mặc định: const correctness là practice tốt, nên fix
+
+# passedByValue
+# Lý do KHÔNG suppress: string copy thừa là performance issue thực, nên fix
